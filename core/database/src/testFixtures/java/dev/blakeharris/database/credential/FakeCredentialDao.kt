@@ -1,5 +1,6 @@
 package dev.blakeharris.database.credential
 
+import androidx.sqlite.SQLiteException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -17,14 +18,24 @@ class FakeCredentialDao : CredentialDao {
 
     override suspend fun getById(id: String): CredentialEntity? = credentials.value[id]
 
+    override suspend fun isNameTaken(name: String, excludingId: String?): Boolean =
+        credentials.value.values.any { it.name.equals(name, ignoreCase = true) && it.id != excludingId }
+
     override suspend fun add(credential: CredentialEntity) {
-        check(credential.id !in credentials.value) { "Duplicate ID: ${credential.id}" }
+        if (credential.id in credentials.value) {
+            throw SQLiteException("Duplicate ID: ${credential.id}")
+        }
+        if (isNameTaken(credential.name)) {
+            SQLiteException("Duplicate name: ${credential.name}")
+        }
         credentials.update { it + (credential.id to credential) }
     }
 
-    override suspend fun update(credential: CredentialEntity): Int {
-        if (credential.id !in credentials.value) return 0
-        credentials.update { it + (credential.id to credential) }
+    override suspend fun update(id: String, name: String, payload: ByteArray, lastUpdated: Long): Int {
+        val existing = credentials.value[id] ?: return 0
+        if (isNameTaken(name, excludingId = id)) throw SQLiteException("Duplicate name: $name")
+        val updated = existing.copy(name = name, payload = payload, lastUpdated = lastUpdated)
+        credentials.update { it + (id to updated) }
         return 1
     }
 

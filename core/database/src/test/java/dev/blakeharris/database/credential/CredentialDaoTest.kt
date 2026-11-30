@@ -6,6 +6,7 @@ import app.cash.turbine.test
 import dev.blakeharris.database.InMemoryDatabaseRule
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -115,7 +116,7 @@ class CredentialDaoTest {
             assertEquals(listOf(credential.toPreview()), awaitItem())
 
             val updated = credential.copy(name = "Updated", lastUpdated = 5_000L)
-            credentialDao.update(updated)
+            credentialDao.update(updated.id, updated.name, updated.payload, updated.lastUpdated)
 
             assertEquals(listOf(updated.toPreview()), awaitItem())
         }
@@ -168,13 +169,13 @@ class CredentialDaoTest {
     @Test
     fun `add throws when a credential with the same ID exists`() = runTest {
         val first = CredentialEntityTestData.complete(id = "credential_1")
-        val second = first.copy(id = "credential_2")
+        val second = first.copy(id = "credential_1")
 
         credentialDao.add(first)
-        credentialDao.add(second)
+        val result = runCatching { credentialDao.add(second) }
 
+        assertTrue(result.exceptionOrNull() is SQLiteException)
         assertEquals(first, credentialDao.getById(first.id))
-        assertEquals(second, credentialDao.getById(second.id))
     }
 
     @Test
@@ -190,45 +191,99 @@ class CredentialDaoTest {
     }
 
     @Test
-    fun `update replaces the stored credential`() = runTest {
+    fun `isNameTaken returns false when no credential uses the name`() = runTest {
+        credentialDao.add(CredentialEntityTestData.complete(name = "Netflix"))
+
+        assertFalse(credentialDao.isNameTaken("Spotify"))
+    }
+
+    @Test
+    fun `isNameTaken returns true when a credential uses the name, ignoring case`() = runTest {
+        credentialDao.add(CredentialEntityTestData.complete(name = "Netflix"))
+
+        assertTrue(credentialDao.isNameTaken("netflix"))
+    }
+
+    @Test
+    fun `isNameTaken ignores the excluded credential`() = runTest {
+        val credential = CredentialEntityTestData.complete(id = "credential_1", name = "Netflix")
+        credentialDao.add(credential)
+
+        assertFalse(credentialDao.isNameTaken("Netflix", excludingId = credential.id))
+    }
+
+    @Test
+    fun `update replaces the name, payload and last updated time`() = runTest {
+        val original = CredentialEntityTestData.complete(id = "credential_1", name = "Original")
+        credentialDao.add(original)
+
+        val payload = byteArrayOf(0x7F)
+        val rowsUpdated = credentialDao.update(original.id, "Updated", payload, lastUpdated = 9_000L)
+
+        assertEquals(1, rowsUpdated)
+        assertEquals(
+            original.copy(name = "Updated", payload = payload, lastUpdated = 9_000L),
+            credentialDao.getById(original.id)
+        )
+    }
+
+    @Test
+    fun `update never changes the created time`() = runTest {
         val original = CredentialEntityTestData.complete(id = "credential_1")
         credentialDao.add(original)
 
-        val updated = CredentialEntityTestData.minimal(id = "credential_1")
-        val rowsUpdated = credentialDao.update(updated)
+        credentialDao.update(original.id, original.name, byteArrayOf(0x7F), lastUpdated = 9_000L)
 
-        assertEquals(1, rowsUpdated)
-        assertEquals(updated, credentialDao.getById("credential_1"))
+        assertEquals(original.createdAt, credentialDao.getById(original.id)?.createdAt)
     }
 
     @Test
     fun `update leaves other credentials unchanged`() = runTest {
-        val target = CredentialEntityTestData.complete(id = "credential_1")
-        val other = CredentialEntityTestData.complete(id = "credential_2")
+        val target = CredentialEntityTestData.complete(id = "credential_1", name = "Target")
+        val other = CredentialEntityTestData.complete(id = "credential_2", name = "Other")
         credentialDao.add(target)
         credentialDao.add(other)
 
-        credentialDao.update(target.copy(name = "Updated"))
+        credentialDao.update(target.id, "Updated", target.payload, lastUpdated = 9_000L)
 
         assertEquals(other, credentialDao.getById(other.id))
     }
 
     @Test
-    fun `update returns 1 when the credential is unchanged`() = runTest {
+    fun `update allows a credential to keep its own name`() = runTest {
         val credential = CredentialEntityTestData.complete()
         credentialDao.add(credential)
 
-        val rowsUpdated = credentialDao.update(credential)
+        val rowsUpdated = credentialDao.update(
+            credential.id,
+            credential.name,
+            credential.payload,
+            credential.lastUpdated
+        )
 
         assertEquals(1, rowsUpdated)
         assertEquals(credential, credentialDao.getById(credential.id))
     }
 
     @Test
+    fun `update throws when another credential uses the name, ignoring case`() = runTest {
+        val target = CredentialEntityTestData.complete(id = "credential_1", name = "Target")
+        val other = CredentialEntityTestData.complete(id = "credential_2", name = "Netflix")
+        credentialDao.add(target)
+        credentialDao.add(other)
+
+        val result = runCatching { credentialDao.update(target.id, "netflix", target.payload, 9_000L) }
+
+        assertTrue(result.exceptionOrNull() is SQLiteException)
+        assertEquals(target, credentialDao.getById(target.id))
+    }
+
+    @Test
     fun `update returns 0 and inserts nothing when the credential doesn't exist`() = runTest {
         val credential = CredentialEntityTestData.complete()
 
-        val rowsUpdated = credentialDao.update(credential)
+        val rowsUpdated =
+            credentialDao.update(credential.id, credential.name, credential.payload, credential.lastUpdated)
 
         assertEquals(0, rowsUpdated)
         assertNull(credentialDao.getById(credential.id))
@@ -247,8 +302,8 @@ class CredentialDaoTest {
 
     @Test
     fun `deleteById leaves other credentials unchanged`() = runTest {
-        val target = CredentialEntityTestData.complete(id = "credential_1")
-        val other = CredentialEntityTestData.complete(id = "credential_2")
+        val target = CredentialEntityTestData.complete(id = "credential_1", "Target")
+        val other = CredentialEntityTestData.complete(id = "credential_2", "Other")
         credentialDao.add(target)
         credentialDao.add(other)
 
