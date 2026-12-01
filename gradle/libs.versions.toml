@@ -33,6 +33,7 @@ androidx-test-core = "1.7.0"
 androidx-test-junit = "1.3.0"
 turbine = "1.2.1"
 tink = "1.24.0"
+kotlinxSerialization = "1.9.0"
 
 [libraries]
 # build-logic
@@ -80,6 +81,9 @@ androidx-datastore-preferences = { group = "androidx.datastore", name = "datasto
 # Cryptography
 tink-android = { group = "com.google.crypto.tink", name = "tink-android", version.ref = "tink" }
 
+# Serialisation
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+
 # Screenshot testing
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 roborazzi = { group = "io.github.takahirom.roborazzi", name = "roborazzi", version.ref = "roborazzi" }
@@ -126,6 +130,7 @@ roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
 convention-android-screenshot = { id = "convention.android.screenshot" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 
 # Convention plugins (build-logic)
 convention-android-application = { id = "convention.android.application" }

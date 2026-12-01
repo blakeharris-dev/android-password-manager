@@ -1,5 +1,8 @@
 package dev.blakeharris.crypto
 
+import dev.blakeharris.model.Credential
+import dev.blakeharris.model.CredentialSecrets
+import dev.blakeharris.model.SealedCredential
 import java.security.GeneralSecurityException
 import kotlin.jvm.Throws
 
@@ -39,4 +42,26 @@ interface CryptoService {
      */
     @Throws(GeneralSecurityException::class)
     fun decrypt(ciphertext: ByteArray, associatedData: String): String
+
+    /**
+     * Encrypts [credential]'s secrets and binds them to its ID.
+     *
+     * The ID, name, and timestamps are copied unchanged; only [Credential.secrets] is encrypted.
+     *
+     * @return The credential with its secrets sealed into [SealedCredential.payload]
+     * @throws GeneralSecurityException Thrown by [encrypt]
+     */
+    @Throws(GeneralSecurityException::class)
+    fun seal(credential: Credential): SealedCredential
+
+    /**
+     * Decrypts the secrets in [sealed].
+     *
+     * Only call this when the secrets are about to be displayed, and drop the result once they're hidden again.
+     *
+     * @return The decrypted secrets. The rest of the credential is already available on [sealed]
+     * @throws GeneralSecurityException Thrown by [decrypt]
+     */
+    @Throws(GeneralSecurityException::class)
+    fun unseal(sealed: SealedCredential): CredentialSecrets
 }
