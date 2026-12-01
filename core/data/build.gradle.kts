@@ -8,11 +8,12 @@ android {
 }
 
 dependencies {
-    // `api` because repository interfaces expose model types to their callers.
     api(project(":core:model"))
 
+    implementation(project(":core:crypto"))
     implementation(project(":core:database"))
 
+    testImplementation(testFixtures(project(":core:crypto")))
     testImplementation(testFixtures(project(":core:database")))
     testImplementation(testFixtures(project(":core:model")))
     testImplementation(libs.kotlinx.coroutines.test)

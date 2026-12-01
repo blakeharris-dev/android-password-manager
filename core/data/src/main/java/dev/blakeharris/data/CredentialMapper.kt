@@ -1,36 +1,26 @@
 package dev.blakeharris.data
 
 import dev.blakeharris.database.credential.CredentialEntity
-import dev.blakeharris.model.Credential
+import dev.blakeharris.model.SealedCredential
 
 /**
- * Converts this database entity to a domain credential.
+ * Converts this database row to a sealed credential. The payload is passed on still encrypted.
  */
-internal fun CredentialEntity.toDomain(): Credential = Credential(
+internal fun CredentialEntity.toSealed(): SealedCredential = SealedCredential(
     id = id,
     name = name,
     createdAt = createdAt,
     lastUpdated = lastUpdated,
-    username = username,
-    emailAddress = emailAddress,
-    password = password,
-    servicePin = servicePin,
-    twoFactorEnabled = twoFactorEnabled,
-    notes = notes
+    payload = payload
 )
 
 /**
- * Converts this domain credential to a database entity.
+ * Converts this sealed credential to a database row. The payload is stored as is.
  */
-internal fun Credential.toEntity(): CredentialEntity = CredentialEntity(
+internal fun SealedCredential.toEntity(): CredentialEntity = CredentialEntity(
     id = id,
     name = name,
     createdAt = createdAt,
     lastUpdated = lastUpdated,
-    username = username,
-    emailAddress = emailAddress,
-    password = password,
-    servicePin = servicePin,
-    twoFactorEnabled = twoFactorEnabled,
-    notes = notes
+    payload = payload
 )

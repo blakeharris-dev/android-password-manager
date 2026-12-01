@@ -4,6 +4,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dev.blakeharris.crypto.CryptoService
 import dev.blakeharris.data.CredentialRepository
 import dev.blakeharris.data.CredentialRepositoryImpl
 import dev.blakeharris.database.credential.CredentialDao
@@ -18,5 +19,6 @@ import javax.inject.Singleton
 internal object DataModule {
     @Provides
     @Singleton
-    fun provideCredentialRepository(dao: CredentialDao): CredentialRepository = CredentialRepositoryImpl(dao)
+    fun provideCredentialRepository(dao: CredentialDao, cryptoService: CryptoService): CredentialRepository =
+        CredentialRepositoryImpl(dao, cryptoService)
 }

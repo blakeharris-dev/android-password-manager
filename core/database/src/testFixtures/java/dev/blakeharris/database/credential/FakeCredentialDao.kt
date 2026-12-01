@@ -23,17 +23,21 @@ class FakeCredentialDao : CredentialDao {
 
     override suspend fun add(credential: CredentialEntity) {
         if (credential.id in credentials.value) {
-            throw SQLiteException("Duplicate ID: ${credential.id}")
+            throw SQLiteException("UNIQUE constraint failed: credentials.id")
         }
         if (isNameTaken(credential.name)) {
-            SQLiteException("Duplicate name: ${credential.name}")
+            throw SQLiteException("UNIQUE constraint failed: credentials.name")
         }
         credentials.update { it + (credential.id to credential) }
     }
 
     override suspend fun update(id: String, name: String, payload: ByteArray, lastUpdated: Long): Int {
         val existing = credentials.value[id] ?: return 0
-        if (isNameTaken(name, excludingId = id)) throw SQLiteException("Duplicate name: $name")
+
+        if (isNameTaken(name, excludingId = id)) {
+            throw SQLiteException("UNIQUE constraint failed: credentials.name")
+        }
+
         val updated = existing.copy(name = name, payload = payload, lastUpdated = lastUpdated)
         credentials.update { it + (id to updated) }
         return 1
