@@ -5,6 +5,7 @@ plugins {
 
 android {
     namespace = "dev.blakeharris.data"
+    testFixtures { enable = true }
 }
 
 dependencies {
@@ -18,4 +19,6 @@ dependencies {
     testImplementation(testFixtures(project(":core:model")))
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
+
+    testFixturesApi(libs.kotlinx.coroutines.core)
 }

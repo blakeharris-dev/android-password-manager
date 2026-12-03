@@ -5,5 +5,5 @@ package dev.blakeharris.data
  *
  * @property name The name that is already taken
  */
-internal class DuplicateCredentialNameException(val name: String, cause: Throwable? = null) :
+class DuplicateCredentialNameException(val name: String, cause: Throwable? = null) :
     Exception("A credential named \"$name\" already exists", cause)
