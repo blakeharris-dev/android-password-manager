@@ -16,7 +16,7 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
             pluginManager.apply("convention.hilt")
 
             dependencies {
-                "implementation"(project(":core:ui"))
+                "implementation"(project(":core:designsystem"))
 
                 "implementation"(libs.library("androidx-lifecycle-runtime-compose"))
                 "implementation"(libs.library("androidx-lifecycle-viewmodel-compose"))
