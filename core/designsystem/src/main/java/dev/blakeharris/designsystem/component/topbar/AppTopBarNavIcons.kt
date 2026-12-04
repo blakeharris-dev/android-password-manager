@@ -27,4 +27,14 @@ object AppTopBarNavIcons {
             )
         }
     }
+
+    @Composable
+    fun SettingsNavIcon(onClick: () -> Unit) {
+        IconButton(onClick = onClick) {
+            Icon(
+                imageVector = AppIcons.Settings,
+                contentDescription = stringResource(R.string.designsystem_app_top_bar_settings)
+            )
+        }
+    }
 }
