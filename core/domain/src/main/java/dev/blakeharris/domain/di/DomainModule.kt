@@ -9,6 +9,8 @@ import dev.blakeharris.common.utils.IdGenerator
 import dev.blakeharris.data.CredentialRepository
 import dev.blakeharris.domain.credential.add.AddCredentialUseCase
 import dev.blakeharris.domain.credential.add.AddCredentialUseCaseImpl
+import dev.blakeharris.domain.credential.observe.ObserveCredentialPreviewsUseCase
+import dev.blakeharris.domain.credential.observe.ObserveCredentialPreviewsUseCaseImpl
 import dev.blakeharris.domain.credential.update.UpdateCredentialUseCase
 import dev.blakeharris.domain.credential.update.UpdateCredentialUseCaseImpl
 
@@ -18,6 +20,10 @@ import dev.blakeharris.domain.credential.update.UpdateCredentialUseCaseImpl
 @Module
 @InstallIn(SingletonComponent::class)
 internal object DomainModule {
+
+    @Provides
+    fun provideObserveCredentialsUseCase(repository: CredentialRepository): ObserveCredentialPreviewsUseCase =
+        ObserveCredentialPreviewsUseCaseImpl(repository)
 
     @Provides
     fun provideAddCredentialUseCase(
