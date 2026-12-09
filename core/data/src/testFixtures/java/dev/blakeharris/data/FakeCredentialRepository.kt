@@ -59,6 +59,7 @@ class FakeCredentialRepository : CredentialRepository {
     }
 
     override suspend fun deleteById(id: String): Boolean {
+        throwNextWriteError()
         if (id !in credentials.value) return false
         credentials.update { it - id }
         return true
