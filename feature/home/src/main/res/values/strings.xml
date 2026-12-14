@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="no_credentials_saved">No credentials saved.</string>
+  <string name="unable_to_retrieve_credential_previews">Unable to retrieve credential previews.</string>
+  <string name="created_on">Created On: %1$s</string>
+  <string name="last_updated">Last Updated: %1$s</string>
+  <string name="view">View</string>
+  <string name="edit">Edit</string>
+  <string name="delete">Delete</string>
+  <string name="add_new_credential">Add new credential</string>
+</resources>
