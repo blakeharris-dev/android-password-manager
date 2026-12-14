@@ -35,7 +35,11 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:logging"))
 
+    implementation(project(":feature:credential"))
+    implementation(project(":feature:home"))
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.navigation.compose)
 }
