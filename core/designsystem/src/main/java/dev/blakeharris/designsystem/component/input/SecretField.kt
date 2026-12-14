@@ -1,5 +1,7 @@
 package dev.blakeharris.designsystem.component.input
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -13,6 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.dp
 import dev.blakeharris.designsystem.R
 import dev.blakeharris.designsystem.icon.AppIcons
 
@@ -44,15 +47,19 @@ fun SecretField(
         trailingIcon = {
             RevealIcon(
                 onClick = { revealed = !revealed },
-                revealed = revealed
+                revealed = revealed,
+                modifier = Modifier.padding(end = 6.dp)
             )
         }
     )
 }
 
 @Composable
-private fun RevealIcon(onClick: () -> Unit, revealed: Boolean) {
-    IconButton(onClick = onClick) {
+private fun RevealIcon(onClick: () -> Unit, revealed: Boolean, modifier: Modifier = Modifier) {
+    IconButton(
+        onClick = onClick,
+        modifier = modifier
+    ) {
         Icon(
             imageVector = if (revealed) AppIcons.VisibilityOff else AppIcons.Visibility,
             contentDescription = stringResource(
