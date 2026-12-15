@@ -7,6 +7,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import dev.blakeharris.credential.CredentialNavigationExt
 import dev.blakeharris.credential.add.AddCredentialRoute
+import dev.blakeharris.credential.edit.EditCredentialRoute
 import dev.blakeharris.home.HomeNavigationExt
 import dev.blakeharris.home.HomeRoute
 
@@ -23,7 +24,9 @@ internal fun AppNavHost() {
             configureHomeScreen(
                 onAddCredentialClick = { navController.navigate(AddCredentialRoute) },
                 onViewCredentialClick = { },
-                onEditCredentialClick = { },
+                onEditCredentialClick = { credentialId ->
+                    navController.navigate(EditCredentialRoute(credentialId))
+                },
                 onDeleteCredentialClick = { },
                 onSettingsClick = { }
             )
