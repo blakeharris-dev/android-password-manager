@@ -10,10 +10,12 @@ import dev.blakeharris.analytics.DeduplicatingAnalyticsSink
 import dev.blakeharris.analytics.DefaultAnalyticsLogger
 import dev.blakeharris.common.coroutines.ApplicationScope
 import dev.blakeharris.datastore.AppPreferencesDataSource
+import dev.blakeharris.logging.BuildConfig
 import dev.blakeharris.logging.Logger
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 
 @Module
@@ -27,9 +29,13 @@ object AnalyticsModule {
         @ApplicationScope scope: CoroutineScope
     ): AnalyticsLogger = DefaultAnalyticsLogger(
         sink = DeduplicatingAnalyticsSink(DebugAnalyticsSink(logger)),
-        consent = preferences.preferences
-            .map { it.analyticsEnabled }
-            .distinctUntilChanged(),
+        consent = if (BuildConfig.DEBUG) {
+            flowOf(true)
+        } else {
+            preferences.preferences
+                .map { it.analyticsEnabled }
+                .distinctUntilChanged()
+        },
         scope = scope
     )
 }
