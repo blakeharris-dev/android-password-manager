@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- analytics -->
+  <string name="help_us_improve_our_app">Help us improve our app</string>
+  <string name="we_d_like_to_collect_information">We\'d like to collect information about how you use the app, such as which screens you open and when something goes wrong. This helps us find and fix problems.</string>
+  <string name="we_will_never_collect_your_passwords">We will never collect your passwords, the contents of your vault or anything you type into the app.</string>
+  <string name="you_can_change_this_at_any_time_in_settings">You can change this at any time in Settings.</string>
+  <string name="allow_analytics">Allow analytics</string>
+  <string name="don_t_allow">Don\'t allow</string>
+  <string name="read_our_privacy_policy">Read our privacy policy</string>
+</resources>

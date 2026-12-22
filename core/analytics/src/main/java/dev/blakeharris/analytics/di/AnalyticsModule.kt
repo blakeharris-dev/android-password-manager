@@ -33,7 +33,7 @@ object AnalyticsModule {
             flowOf(true)
         } else {
             preferences.preferences
-                .map { it.analyticsEnabled }
+                .map { it.isAnalyticsEnabled }
                 .distinctUntilChanged()
         },
         scope = scope
