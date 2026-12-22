@@ -1,10 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <!-- input -->
   <string name="designsystem_input_label_optional">%1$s (optional)</string>
   <string name="designsystem_input_show_secret">Show</string>
   <string name="designsystem_input_hide_secret">Hide</string>
+
+  <!-- app top bar -->
   <string name="designsystem_app_top_bar_title">Password Manager</string>
   <string name="designsystem_app_top_bar_back">Back</string>
   <string name="designsystem_app_top_bar_open_navigation_menu">Open navigation menu</string>
   <string name="designsystem_app_top_bar_settings">Settings</string>
+
+  <!-- state -->
+  <string name="designsystem_state_error">Error</string>
+  <string name="designsystem_state_info">Info</string>
+  <string name="designsystem_state_success">Success</string>
+
+  <!-- top bar nav -->
+  <string name="designsystem_nav_back_to_previous_screen">Back to previous screen</string>
+  <string name="designsystem_nav_close">Close</string>
+  <string name="designsystem_nav_open_menu">Open menu</string>
+  <string name="designsystem_nav_go_to_settings">Go to settings</string>
 </resources>

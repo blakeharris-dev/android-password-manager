@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.CheckCircle
@@ -15,6 +16,7 @@ import androidx.compose.material.icons.outlined.VisibilityOff
 object AppIcons {
     val Add = Icons.Default.Add
     val Back = Icons.AutoMirrored.Default.ArrowBack
+    val Close = Icons.Default.Close
     val Confirm = Icons.Default.Check
     val Error = Icons.Outlined.ErrorOutline
     val Info = Icons.Outlined.Info
